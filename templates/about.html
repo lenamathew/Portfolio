@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}About - {{ data.name }}{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">About Me</h1>
+        <p class="page-subtitle">Get to know me better</p>
+    </div>
+</section>
+
+<!-- About Content Section -->
+<section class="about-section section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <div class="about-img-wrapper">
+                    <div class="about-img">
+                        <img src="{{ url_for('static', filename='images/lena.jpg') }}" alt="{{ data.name }}">
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>{{ data.name }}</h2>
+                <h3 class="text-gradient">{{ data.title }}</h3>
+                <p>{{ data.about }}</p>
+                <div class="about-info">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>{{ data.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ data.phone }}</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ data.location }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section class="education-section section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Education</h2>
+            <p class="section-subtitle">My academic background</p>
+        </div>
+        <div class="timeline">
+            {% for edu in data.education %}
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">{{ edu.year }}</div>
+                    <h3>{{ edu.degree }}</h3>
+                    <h4>{{ edu.institution }}</h4>
+                    <p>{{ edu.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">Technologies I work with</p>
+        </div>
+        <div class="skills-container">
+            {% for skill in data.skills %}
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">{{ skill.name }}</span>
+                    <span class="skill-percentage">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-progress="{{ skill.level }}"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="achievements-section section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Achievements</h2>
+            <p class="section-subtitle">Milestones and accomplishments</p>
+        </div>
+        <div class="achievements-grid">
+            {% for achievement in data.achievements %}
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <p>{{ achievement }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Animate skill bars on scroll
+    const skillBars = document.querySelectorAll('.skill-progress');
+    
+    const animateSkills = () => {
+        skillBars.forEach(bar => {
+            const progress = bar.getAttribute('data-progress');
+            const rect = bar.getBoundingClientRect();
+            
+            if (rect.top < window.innerHeight && rect.bottom >= 0) {
+                bar.style.width = progress + '%';
+            }
+        });
+    };
+    
+    window.addEventListener('scroll', animateSkills);
+    window.addEventListener('load', animateSkills);
+</script>
+{% endblock %}
